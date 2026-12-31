@@ -1,0 +1,168 @@
+{
+    "common": {
+        "name": "netz-noe",
+        "version": "0.0.1",
+        "news": {
+            "0.0.1": {
+                "en": "initial release",
+                "de": "Erstveröffentlichung",
+                "ru": "Начальная версия",
+                "pt": "lançamento inicial",
+                "nl": "Eerste uitgave",
+                "fr": "Première version",
+                "it": "Versione iniziale",
+                "es": "Versión inicial",
+                "pl": "Pierwsze wydanie",
+                "uk": "Початкова версія",
+                "zh-cn": "首次出版"
+            }
+        },
+        "titleLang": {
+            "en": "Netz Niederösterreich Smart Meter",
+            "de": "Netz Niederösterreich Smart Meter",
+            "ru": "Умный счетчик Netz Niederösterreich",
+            "pt": "Medidor inteligente Netz Niederösterreich",
+            "nl": "Netz Niederösterreich slimme meter",
+            "fr": "Compteur intelligent Netz Niederösterreich",
+            "it": "Netz Niederösterreich Contatore intelligente",
+            "es": "Medidor inteligente Netz Niederösterreich",
+            "pl": "Inteligentny licznik Netz Niederösterreich",
+            "uk": "Розумний лічильник Netz Niederösterreich",
+            "zh-cn": "Netz Niederösterreich 智能电表"
+        },
+        "desc": {
+            "en": "Local reading of Netz Niederösterreich smart meters via M-Bus and encrypted DLMS/COSEM",
+            "de": "Lokale Auslesung der Smart Meter der Netz Niederösterreich über M-Bus und verschlüsseltes DLMS/COSEM",
+            "ru": "Локальное считывание интеллектуальных счетчиков Netz Niederösterreich через M-Bus и зашифрованное DLMS/COSEM",
+            "pt": "Leitura local de medidores inteligentes Netz Niederösterreich via M-Bus e DLMS/COSEM criptografado",
+            "nl": "Lokaal uitlezen van slimme meters van Netz Niederösterreich via M-Bus en gecodeerde DLMS/COSEM",
+            "fr": "Relevé local des compteurs intelligents de Netz Niederösterreich via M-Bus et DLMS/COSEM crypté",
+            "it": "Lettura locale dei contatori intelligenti Netz Niederösterreich tramite M-Bus e DLMS/COSEM crittografato",
+            "es": "Lectura local de contadores inteligentes de Netz Niederösterreich a través de M-Bus y DLMS/COSEM cifrados",
+            "pl": "Lokalny odczyt inteligentnych liczników Netz Niederösterreich za pośrednictwem M-Bus i szyfrowanego DLMS/COSEM",
+            "uk": "Локальне зчитування розумних лічильників Netz Niederösterreich через M-Bus і зашифрований DLMS/COSEM",
+            "zh-cn": "通过 M-Bus 和加密的 DLMS/COSEM 本地读取 Netz Niederösterreich 智能电表"
+        },
+        "authors": [
+            "Sierra83 <richter.sri@gmail.com>"
+        ],
+        "keywords": [
+            "smartmeter",
+            "netz-noe",
+            "evn",
+            "kaifa",
+            "ma309",
+            "mbus",
+            "dlms",
+            "cosem",
+            "energy",
+            "electricity",
+            "austria"
+        ],
+        "licenseInformation": {
+            "type": "free",
+            "license": "GPL-3.0-only"
+        },
+        "platform": "Javascript/Node.js",
+        "icon": "netz-noe.png",
+        "enabled": true,
+        "extIcon": "https://raw.githubusercontent.com/Sierra83/ioBroker.netz-noe/main/admin/netz-noe.png",
+        "readme": "https://github.com/Sierra83/ioBroker.netz-noe/blob/main/README.md",
+        "loglevel": "info",
+        "tier": 3,
+        "mode": "daemon",
+        "type": "energy",
+        "compact": true,
+        "connectionType": "local",
+        "dataSource": "push",
+        "adminUI": {
+            "config": "json"
+        },
+        "dependencies": [
+            {
+                "js-controller": ">=6.0.11"
+            }
+        ],
+        "globalDependencies": [
+            {
+                "admin": ">=7.6.20"
+            }
+        ],
+        "messagebox": true,
+        "os": [
+            "linux"
+        ],
+        "osDependencies": {
+            "linux": [
+                "python3",
+                "python3-venv",
+                "python3-pip"
+            ]
+        },
+        "supportedMessages": {
+            "help": true,
+            "custom": true
+        }
+    },
+    "native": {
+        "port": "/dev/ttyUSB0",
+        "baudrate": 2400,
+        "evnKey": "",
+        "timeout": 30,
+        "debug": false,
+        "bezug": true,
+        "einspeisung": true,
+        "momentanleistungP": true,
+        "momentanleistungN": true,
+        "wirkleistungGesamt": true,
+        "spannungL1": true,
+        "spannungL2": true,
+        "spannungL3": true,
+        "stromL1": true,
+        "stromL2": true,
+        "stromL3": true,
+        "leistungsfaktor": true,
+        "bezugHeute": true,
+        "bezugGestern": true,
+        "bezugMonat": true,
+        "bezugVormonat": true,
+        "bezugJahr": true,
+        "bezugVorjahr": true,
+        "einspeisungHeute": true,
+        "einspeisungGestern": true,
+        "einspeisungMonat": true,
+        "einspeisungVormonat": true,
+        "einspeisungJahr": true,
+        "einspeisungVorjahr": true
+    },
+    "objects": [],
+    "instanceObjects": [
+        {
+            "_id": "info",
+            "type": "channel",
+            "common": {
+                "name": "Information"
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.connection",
+            "type": "state",
+            "common": {
+                "name": "Connection status",
+                "type": "boolean",
+                "role": "indicator.connected",
+                "read": true,
+                "write": false,
+                "def": false
+            },
+            "native": {}
+        }
+    ],
+    "encryptedNative": [
+        "evnKey"
+    ],
+    "protectedNative": [
+        "evnKey"
+    ]
+}

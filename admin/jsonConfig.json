@@ -1,0 +1,446 @@
+{
+    "i18n": true,
+    "type": "tabs",
+    "items": {
+        "general": {
+            "type": "panel",
+            "label": "General",
+            "items": {
+                "headerConnection": {
+                    "type": "header",
+                    "text": "Serial connection",
+                    "size": 2,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "port": {
+                    "type": "autocompleteSendTo",
+                    "command": "listSerialPorts",
+                    "label": "Serial port",
+                    "freeSolo": true,
+                    "noTranslation": true,
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 8,
+                    "lg": 8,
+                    "xl": 8
+                },
+                "baudrate": {
+                    "type": "select",
+                    "label": "Baud rate",
+                    "sm": 12,
+                    "options": [
+                        {
+                            "label": "300 Baud",
+                            "value": 300
+                        },
+                        {
+                            "label": "600 Baud",
+                            "value": 600
+                        },
+                        {
+                            "label": "1200 Baud",
+                            "value": 1200
+                        },
+                        {
+                            "label": "2400 Baud",
+                            "value": 2400
+                        },
+                        {
+                            "label": "4800 Baud",
+                            "value": 4800
+                        },
+                        {
+                            "label": "9600 Baud",
+                            "value": 9600
+                        },
+                        {
+                            "label": "19200 Baud",
+                            "value": 19200
+                        },
+                        {
+                            "label": "38400 Baud",
+                            "value": 38400
+                        },
+                        {
+                            "label": "57600 Baud",
+                            "value": 57600
+                        },
+                        {
+                            "label": "115200 Baud",
+                            "value": 115200
+                        },
+                        {
+                            "label": "230400 Baud",
+                            "value": 230400
+                        }
+                    ],
+                    "xs": 12,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "headerSecurity": {
+                    "type": "header",
+                    "text": "Decryption",
+                    "size": 2,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "evnKey": {
+                    "type": "password",
+                    "label": "EVN decryption key",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "headerSettings": {
+                    "type": "header",
+                    "text": "Additional settings",
+                    "size": 2,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "timeout": {
+                    "type": "number",
+                    "label": "Connection timeout (seconds)",
+                    "min": 10,
+                    "max": 300,
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "debug": {
+                    "type": "checkbox",
+                    "label": "Extended debug logging",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                }
+            }
+        },
+        "measurements": {
+            "type": "panel",
+            "label": "Measurements",
+            "items": {
+                "headerEnergy": {
+                    "type": "header",
+                    "text": "Meter readings",
+                    "size": 2,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "bezug": {
+                    "type": "checkbox",
+                    "label": "Grid import (kWh)",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "einspeisung": {
+                    "type": "checkbox",
+                    "label": "Grid export (kWh)",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "headerPower": {
+                    "type": "header",
+                    "text": "Active power",
+                    "size": 2,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "momentanleistungP": {
+                    "type": "checkbox",
+                    "label": "Import power (W)",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "momentanleistungN": {
+                    "type": "checkbox",
+                    "label": "Export power (W)",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "wirkleistungGesamt": {
+                    "type": "checkbox",
+                    "label": "Net active power (W)",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "headerVoltage": {
+                    "type": "header",
+                    "text": "Voltage",
+                    "size": 2,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "spannungL1": {
+                    "type": "checkbox",
+                    "label": "Voltage L1 (V)",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "spannungL2": {
+                    "type": "checkbox",
+                    "label": "Voltage L2 (V)",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "spannungL3": {
+                    "type": "checkbox",
+                    "label": "Voltage L3 (V)",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "headerCurrent": {
+                    "type": "header",
+                    "text": "Current",
+                    "size": 2,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "stromL1": {
+                    "type": "checkbox",
+                    "label": "Current L1 (A)",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "stromL2": {
+                    "type": "checkbox",
+                    "label": "Current L2 (A)",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "stromL3": {
+                    "type": "checkbox",
+                    "label": "Current L3 (A)",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "headerPowerFactor": {
+                    "type": "header",
+                    "text": "Power factor",
+                    "size": 2,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "leistungsfaktor": {
+                    "type": "checkbox",
+                    "label": "Power factor",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                }
+            }
+        },
+        "energyCounters": {
+            "type": "panel",
+            "label": "Energy counters",
+            "items": {
+                "headerImport": {
+                    "type": "header",
+                    "text": "Grid import",
+                    "size": 2,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "bezugHeute": {
+                    "type": "checkbox",
+                    "label": "Today",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "bezugGestern": {
+                    "type": "checkbox",
+                    "label": "Yesterday",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "bezugMonat": {
+                    "type": "checkbox",
+                    "label": "Current month",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "bezugVormonat": {
+                    "type": "checkbox",
+                    "label": "Previous month",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "bezugJahr": {
+                    "type": "checkbox",
+                    "label": "Current year",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "bezugVorjahr": {
+                    "type": "checkbox",
+                    "label": "Previous year",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "headerExport": {
+                    "type": "header",
+                    "text": "Grid export",
+                    "size": 2,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "einspeisungHeute": {
+                    "type": "checkbox",
+                    "label": "Today",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "einspeisungGestern": {
+                    "type": "checkbox",
+                    "label": "Yesterday",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "einspeisungMonat": {
+                    "type": "checkbox",
+                    "label": "Current month",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "einspeisungVormonat": {
+                    "type": "checkbox",
+                    "label": "Previous month",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "einspeisungJahr": {
+                    "type": "checkbox",
+                    "label": "Current year",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "einspeisungVorjahr": {
+                    "type": "checkbox",
+                    "label": "Previous year",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                }
+            }
+        }
+    }
+}
