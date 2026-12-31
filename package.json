@@ -1,6 +1,6 @@
 {
   "name": "iobroker.netz-noe",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Local reading of Netz Niederösterreich smart meters via M-Bus and encrypted DLMS/COSEM",
   "author": {
     "name": "Sierra83",

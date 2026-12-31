@@ -220,8 +220,7 @@ EVN or Kaifa.
 Product names and trademarks are used solely for identification.
 
 ## Changelog
-
-### **WORK IN PROGRESS**
+### 0.1.0 (2026-12-31)
 
 - Added support for Kaifa MA309 smart meters.
 - Added an independent encrypted DLMS/COSEM decoder.
