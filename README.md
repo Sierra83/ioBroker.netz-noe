@@ -221,11 +221,11 @@ EVN or Kaifa.
 Product names and trademarks are used solely for identification.
 
 ## Changelog
-
-### **WORK IN PROGRESS**
+### 0.1.1 (2027-01-01)
 
 - Replaced Python virtual environment with system dependencies.
 - Removed npm postinstall script.
+
 ### 0.1.0 (2026-12-31)
 
 - Added support for Kaifa MA309 smart meters.

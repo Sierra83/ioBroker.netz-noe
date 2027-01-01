@@ -1,181 +1,194 @@
 {
-    "common": {
-        "name": "netz-noe",
-        "version": "0.1.0",
-        "news": {
-            "0.1.0": {
-                "en": "Added support for Kaifa MA309 smart meters.\nAdded an independent encrypted DLMS/COSEM decoder.\nRemoved the Gurux DLMS dependency.\nAdded automatic Python dependency installation.\nAdded serial device detection and configurable baud rates.\nAdded selectable measurements and energy counters.\nAdded persistent energy counter references.\nAdded automatic reconnection and process monitoring.\nAdded translations for all 11 ioBroker languages.\nAdded automated JavaScript and Python tests.",
-                "de": "Support für Kaifa MA309 Smart Meter hinzugefügt.\nEigener DLMS/COSEM-Decoder hinzugefügt.\nGurux DLMS-Abhängigkeit entfernt.\nAutomatische Python-Installation hinzugefügt.\nErkennung serieller Geräte und konfigurierbare Baudraten hinzugefügt.\nWählbare Maße und Energiezähler hinzugefügt.\nDauerhafte Energiezähler hinzugefügt.\nAutomatische Wiederverbindung und Prozessüberwachung hinzugefügt.\nAlle 11 ioBroker-Sprachen wurden übersetzt.\nAutomatische Javascript- und Python-Tests hinzugefügt.",
-                "ru": "Добавлена поддержка интеллектуальных счетчиков Kaifa MA309.\nДобавлен независимый зашифрованный декодер DLMS/COSEM.\nУдалена зависимость Gurux DLMS.\nДобавлена автоматическая установка зависимостей Python.\nДобавлено обнаружение последовательных устройств и настраиваемая скорость передачи данных.\nДобавлены выбираемые измерения и счетчики энергии.\nДобавлены постоянные ссылки на счетчики энергии.\nДобавлено автоматическое переподключение и мониторинг процессов.\nДобавлены переводы для всех 11 языков IOBroker.\nДобавлены автоматические тесты JavaScript и Python.",
-                "pt": "Adicionado suporte a medidores Kaifa MA309.\nFoi adicionado um decodificador DLMS/COSEM independente.\nRemoveu a dependência Gurux DLMS.\nFoi adicionada a instalação automática do Python.\nMaior detecção serial e taxas de transmissão configuráveis.\nForam adicionadas medidas e contadores de energia.\nAdição de contadores de energia persistentes.\nAdição de reconexão automática e monitoramento.\nAdição de traduções em 11 idiomas do IOBroker.\nAdição de testes automáticos de JavaScript e Python.",
-                "nl": "Ondersteuning toegevoegd voor Kaifa MA309 slimme meters.\nEen onafhankelijke gecodeerde DLMS/COSEM-decoder toegevoegd.\nDe Gurux DLMS-afhankelijkheid is verwijderd.\nAutomatische installatie van Python-afhankelijkheid toegevoegd.\nDetectie van seriële apparaten en configureerbare baudrates toegevoegd.\nSelecteerbare metingen en energietellers toegevoegd.\nReferenties voor permanente energietellers toegevoegd.\nAutomatische heraansluiting en procesbewaking toegevoegd.\nVertalingen toegevoegd voor alle 11 talen van IOBroker.\nGeautomatiseerde JavaScript- en Python-tests toegevoegd.",
-                "fr": "Les compteurs Kaifa MA309 ont été pris en charge.\nAjout d'un décodeur DLMS/COSEM crypté indépendant.\nSuppression de la dépendance à Gurux DLMS.\nAjout de l'installation automatique des dépendances Python.\nAjout de la détection des appareils série et de débits paramétrables.\nAjout de mesures sélectionnables et de compteurs d'énergie.\nAjout de contre-références énergétiques persistantes.\nReconnexion automatique et suivi des processus.\nAjout de traductions pour les 11 langues d'IObroker.\nAjout de tests JavaScript et Python automatisés.",
-                "it": "Aggiunto supporto per i contatori Kaifa MA309.\nAggiunto un decoder DLMS/COSEM cifrato.\nRimossa la dipendenza Gurux DLMS\nAggiunta l'installazione automatica di Python.\nAggiunti rilevamento seriale e baud rate configurabili.\nAggiunte misure e contatori di energia selezionabili.\nAggiunti contatori energetici permanenti.\nAggiunti riconnessione e monitoraggio automatici.\nAggiunte traduzioni in 11 lingue di IOBroker.\nAggiunti test JavaScript e Python automatici.",
-                "es": "Se agregó soporte para contadores inteligentes Kaifa MA309.\nAñadió un decodificador DLMS/COSEM cifrado independiente\nEliminó la dependencia DLMS de Gurux.\nSe añadió la instalación automática de dependencias de Python.\nAñadió detección de dispositivos serie y velocidades configurables\nSe han añadido medidas y contadores de energía seleccionables\nAñadió contrareferencias de energía persistentes.\nAñadió reconexión automática y control de procesos.\nAñadió traducciones para los 11 idiomas de ioBroker.\nAñadió pruebas automáticas de JavaScript y Python",
-                "pl": "Dodano obsługę inteligentnych liczników Kaifa MA309.\nDodano niezależny zaszyfrowany dekoder DLMS/COSEM.\nUsunięto zależność DLMS Gurux.\nDodano automatyczną instalację zależności Pythona.\nDodano wykrywanie urządzeń szeregowych i konfigurowalne szybkości transmisji danych.\nDodano wybieralne pomiary i liczniki energii.\nDodano odniesienia do liczników energii trwałej.\nDodano automatyczne ponowne podłączenie i monitorowanie procesu.\nDodano tłumaczenia dla wszystkich 11 języków ioBroker.\nDodano automatyczne testy JavaScript i Python.",
-                "uk": "Додана підтримка розумних лічильників Kaifa MA309.\nДодано незалежний зашифрований DLMS/COSEM декодер.\nВидалено залежність Gurux DLMS.\nДодана автоматична установка залежності Python.\nДодано послідовне виявлення пристроїв і настроювані швидкості передачі даних.\nДодані виборні вимірювання та лічильники енергії.\nДодано стійкі посилання на лічильник енергії.\nДодано автоматичне повторне підключення та моніторинг процесу.\nДодані переклади для всіх 11 мов IObroker.\nДодано автоматизовані тести JavaScript і Python.",
-                "zh-cn": "增加了对 Kaifa MA309 智能电表的支持。\n添加了独立的加密 DLMS/COSEM 解码器。\n移除了 Gurux DLMS 依赖关系。\n添加了自动 Python 依赖项安装。\n增加了串行设备检测和可配置的波特率。\n增加了可选测量值和能量计数器。\n添加了持久能量计数器参考。\n增加了自动重新连接和过程监控。\n添加了所有 11 种 ioBroker 语言的翻译。\n增加了自动化 JavaScript 和 Python"
-            },
-            "0.0.1": {
-                "en": "initial release",
-                "de": "Erstveröffentlichung",
-                "ru": "Начальная версия",
-                "pt": "lançamento inicial",
-                "nl": "Eerste uitgave",
-                "fr": "Première version",
-                "it": "Versione iniziale",
-                "es": "Versión inicial",
-                "pl": "Pierwsze wydanie",
-                "uk": "Початкова версія",
-                "zh-cn": "首次出版"
-            }
-        },
-        "titleLang": {
-            "en": "Netz Niederösterreich Smart Meter",
-            "de": "Netz Niederösterreich Smart Meter",
-            "ru": "Умный счетчик Netz Niederösterreich",
-            "pt": "Medidor inteligente Netz Niederösterreich",
-            "nl": "Netz Niederösterreich slimme meter",
-            "fr": "Compteur intelligent Netz Niederösterreich",
-            "it": "Netz Niederösterreich Contatore intelligente",
-            "es": "Medidor inteligente Netz Niederösterreich",
-            "pl": "Inteligentny licznik Netz Niederösterreich",
-            "uk": "Розумний лічильник Netz Niederösterreich",
-            "zh-cn": "Netz Niederösterreich 智能电表"
-        },
-        "desc": {
-            "en": "Local reading of Netz Niederösterreich smart meters via M-Bus and encrypted DLMS/COSEM",
-            "de": "Lokale Auslesung der Smart Meter der Netz Niederösterreich über M-Bus und verschlüsseltes DLMS/COSEM",
-            "ru": "Локальное считывание интеллектуальных счетчиков Netz Niederösterreich через M-Bus и зашифрованное DLMS/COSEM",
-            "pt": "Leitura local de medidores inteligentes Netz Niederösterreich via M-Bus e DLMS/COSEM criptografado",
-            "nl": "Lokaal uitlezen van slimme meters van Netz Niederösterreich via M-Bus en gecodeerde DLMS/COSEM",
-            "fr": "Relevé local des compteurs intelligents de Netz Niederösterreich via M-Bus et DLMS/COSEM crypté",
-            "it": "Lettura locale dei contatori intelligenti Netz Niederösterreich tramite M-Bus e DLMS/COSEM crittografato",
-            "es": "Lectura local de contadores inteligentes de Netz Niederösterreich a través de M-Bus y DLMS/COSEM cifrados",
-            "pl": "Lokalny odczyt inteligentnych liczników Netz Niederösterreich za pośrednictwem M-Bus i szyfrowanego DLMS/COSEM",
-            "uk": "Локальне зчитування розумних лічильників Netz Niederösterreich через M-Bus і зашифрований DLMS/COSEM",
-            "zh-cn": "通过 M-Bus 和加密的 DLMS/COSEM 本地读取 Netz Niederösterreich 智能电表"
-        },
-        "authors": [
-            "Sierra83 <richter.sri@gmail.com>"
-        ],
-        "keywords": [
-            "smartmeter",
-            "netz-noe",
-            "evn",
-            "kaifa",
-            "ma309",
-            "mbus",
-            "dlms",
-            "cosem",
-            "energy",
-            "electricity",
-            "austria"
-        ],
-        "licenseInformation": {
-            "type": "free",
-            "license": "GPL-3.0-only"
-        },
-        "platform": "Javascript/Node.js",
-        "icon": "netz-noe.png",
-        "enabled": true,
-        "extIcon": "https://raw.githubusercontent.com/Sierra83/ioBroker.netz-noe/main/admin/netz-noe.png",
-        "readme": "https://github.com/Sierra83/ioBroker.netz-noe/blob/main/README.md",
-        "loglevel": "info",
-        "tier": 3,
-        "mode": "daemon",
-        "type": "energy",
-        "compact": true,
-        "connectionType": "local",
-        "dataSource": "push",
-        "adminUI": {
-            "config": "json"
-        },
-        "dependencies": [
-            {
-                "js-controller": ">=6.0.11"
-            }
-        ],
-        "globalDependencies": [
-            {
-                "admin": ">=7.6.20"
-            }
-        ],
-        "messagebox": true,
-        "os": [
-            "linux"
-        ],
-        "osDependencies": {
-            "linux": [
-                "python3",
-                "python3-serial",
-                "python3-cryptography"
-            ]
-        },
-        "supportedMessages": {
-            "help": true,
-            "custom": true
-        }
+  "common": {
+    "name": "netz-noe",
+    "version": "0.1.1",
+    "news": {
+      "0.1.1": {
+        "en": "Replaced Python virtual environment with system dependencies.\nRemoved npm postinstall script.",
+        "de": "Ersetzte die Python-Umgebung durch Systemabhängigkeiten.\nNPM-Postinstall-Skript entfernt.",
+        "ru": "Виртуальная среда Python заменена системными зависимостями.\nУдален скрипт npm postinstall.",
+        "pt": "Substituiu o ambiente virtual Python por dependências de sistema.\nRemovido o script npm postinstall.",
+        "nl": "De virtuele Python-omgeving is vervangen door systeemafhankelijkheden.\nHet npm postinstall-script is verwijderd.",
+        "fr": "Environnement virtuel Python remplacé par des dépendances système.\nScript npm postinstall supprimé.",
+        "it": "Ha sostituito l'ambiente virtuale Python con dipendenze di sistema.\nScript npm postinstall rimosso.",
+        "es": "Sustituyó el entorno virtual Python por dependencias del sistema.\nSe quitó el guion postinstall de npm.",
+        "pl": "Zastąpiono środowisko wirtualne Pythona zależnościami systemowymi.\nUsunięto skrypt postinstall npm.",
+        "uk": "Замінено віртуальне середовище Python системними залежностями.\nВилучено скрипт після встановлення npm.",
+        "zh-cn": "用系统依赖项替换了 Python 虚拟环境。\n删除了 npm 安装后脚本。"
+      },
+      "0.1.0": {
+        "en": "Added support for Kaifa MA309 smart meters.\nAdded an independent encrypted DLMS/COSEM decoder.\nRemoved the Gurux DLMS dependency.\nAdded automatic Python dependency installation.\nAdded serial device detection and configurable baud rates.\nAdded selectable measurements and energy counters.\nAdded persistent energy counter references.\nAdded automatic reconnection and process monitoring.\nAdded translations for all 11 ioBroker languages.\nAdded automated JavaScript and Python tests.",
+        "de": "Support für Kaifa MA309 Smart Meter hinzugefügt.\nEigener DLMS/COSEM-Decoder hinzugefügt.\nGurux DLMS-Abhängigkeit entfernt.\nAutomatische Python-Installation hinzugefügt.\nErkennung serieller Geräte und konfigurierbare Baudraten hinzugefügt.\nWählbare Maße und Energiezähler hinzugefügt.\nDauerhafte Energiezähler hinzugefügt.\nAutomatische Wiederverbindung und Prozessüberwachung hinzugefügt.\nAlle 11 ioBroker-Sprachen wurden übersetzt.\nAutomatische Javascript- und Python-Tests hinzugefügt.",
+        "ru": "Добавлена поддержка интеллектуальных счетчиков Kaifa MA309.\nДобавлен независимый зашифрованный декодер DLMS/COSEM.\nУдалена зависимость Gurux DLMS.\nДобавлена автоматическая установка зависимостей Python.\nДобавлено обнаружение последовательных устройств и настраиваемая скорость передачи данных.\nДобавлены выбираемые измерения и счетчики энергии.\nДобавлены постоянные ссылки на счетчики энергии.\nДобавлено автоматическое переподключение и мониторинг процессов.\nДобавлены переводы для всех 11 языков IOBroker.\nДобавлены автоматические тесты JavaScript и Python.",
+        "pt": "Adicionado suporte a medidores Kaifa MA309.\nFoi adicionado um decodificador DLMS/COSEM independente.\nRemoveu a dependência Gurux DLMS.\nFoi adicionada a instalação automática do Python.\nMaior detecção serial e taxas de transmissão configuráveis.\nForam adicionadas medidas e contadores de energia.\nAdição de contadores de energia persistentes.\nAdição de reconexão automática e monitoramento.\nAdição de traduções em 11 idiomas do IOBroker.\nAdição de testes automáticos de JavaScript e Python.",
+        "nl": "Ondersteuning toegevoegd voor Kaifa MA309 slimme meters.\nEen onafhankelijke gecodeerde DLMS/COSEM-decoder toegevoegd.\nDe Gurux DLMS-afhankelijkheid is verwijderd.\nAutomatische installatie van Python-afhankelijkheid toegevoegd.\nDetectie van seriële apparaten en configureerbare baudrates toegevoegd.\nSelecteerbare metingen en energietellers toegevoegd.\nReferenties voor permanente energietellers toegevoegd.\nAutomatische heraansluiting en procesbewaking toegevoegd.\nVertalingen toegevoegd voor alle 11 talen van IOBroker.\nGeautomatiseerde JavaScript- en Python-tests toegevoegd.",
+        "fr": "Les compteurs Kaifa MA309 ont été pris en charge.\nAjout d'un décodeur DLMS/COSEM crypté indépendant.\nSuppression de la dépendance à Gurux DLMS.\nAjout de l'installation automatique des dépendances Python.\nAjout de la détection des appareils série et de débits paramétrables.\nAjout de mesures sélectionnables et de compteurs d'énergie.\nAjout de contre-références énergétiques persistantes.\nReconnexion automatique et suivi des processus.\nAjout de traductions pour les 11 langues d'IObroker.\nAjout de tests JavaScript et Python automatisés.",
+        "it": "Aggiunto supporto per i contatori Kaifa MA309.\nAggiunto un decoder DLMS/COSEM cifrato.\nRimossa la dipendenza Gurux DLMS\nAggiunta l'installazione automatica di Python.\nAggiunti rilevamento seriale e baud rate configurabili.\nAggiunte misure e contatori di energia selezionabili.\nAggiunti contatori energetici permanenti.\nAggiunti riconnessione e monitoraggio automatici.\nAggiunte traduzioni in 11 lingue di IOBroker.\nAggiunti test JavaScript e Python automatici.",
+        "es": "Se agregó soporte para contadores inteligentes Kaifa MA309.\nAñadió un decodificador DLMS/COSEM cifrado independiente\nEliminó la dependencia DLMS de Gurux.\nSe añadió la instalación automática de dependencias de Python.\nAñadió detección de dispositivos serie y velocidades configurables\nSe han añadido medidas y contadores de energía seleccionables\nAñadió contrareferencias de energía persistentes.\nAñadió reconexión automática y control de procesos.\nAñadió traducciones para los 11 idiomas de ioBroker.\nAñadió pruebas automáticas de JavaScript y Python",
+        "pl": "Dodano obsługę inteligentnych liczników Kaifa MA309.\nDodano niezależny zaszyfrowany dekoder DLMS/COSEM.\nUsunięto zależność DLMS Gurux.\nDodano automatyczną instalację zależności Pythona.\nDodano wykrywanie urządzeń szeregowych i konfigurowalne szybkości transmisji danych.\nDodano wybieralne pomiary i liczniki energii.\nDodano odniesienia do liczników energii trwałej.\nDodano automatyczne ponowne podłączenie i monitorowanie procesu.\nDodano tłumaczenia dla wszystkich 11 języków ioBroker.\nDodano automatyczne testy JavaScript i Python.",
+        "uk": "Додана підтримка розумних лічильників Kaifa MA309.\nДодано незалежний зашифрований DLMS/COSEM декодер.\nВидалено залежність Gurux DLMS.\nДодана автоматична установка залежності Python.\nДодано послідовне виявлення пристроїв і настроювані швидкості передачі даних.\nДодані виборні вимірювання та лічильники енергії.\nДодано стійкі посилання на лічильник енергії.\nДодано автоматичне повторне підключення та моніторинг процесу.\nДодані переклади для всіх 11 мов IObroker.\nДодано автоматизовані тести JavaScript і Python.",
+        "zh-cn": "增加了对 Kaifa MA309 智能电表的支持。\n添加了独立的加密 DLMS/COSEM 解码器。\n移除了 Gurux DLMS 依赖关系。\n添加了自动 Python 依赖项安装。\n增加了串行设备检测和可配置的波特率。\n增加了可选测量值和能量计数器。\n添加了持久能量计数器参考。\n增加了自动重新连接和过程监控。\n添加了所有 11 种 ioBroker 语言的翻译。\n增加了自动化 JavaScript 和 Python"
+      },
+      "0.0.1": {
+        "en": "initial release",
+        "de": "Erstveröffentlichung",
+        "ru": "Начальная версия",
+        "pt": "lançamento inicial",
+        "nl": "Eerste uitgave",
+        "fr": "Première version",
+        "it": "Versione iniziale",
+        "es": "Versión inicial",
+        "pl": "Pierwsze wydanie",
+        "uk": "Початкова версія",
+        "zh-cn": "首次出版"
+      }
     },
-    "native": {
-        "port": "/dev/ttyUSB0",
-        "baudrate": 2400,
-        "evnKey": "",
-        "timeout": 30,
-        "debug": false,
-        "bezug": true,
-        "einspeisung": true,
-        "momentanleistungP": true,
-        "momentanleistungN": true,
-        "wirkleistungGesamt": true,
-        "spannungL1": true,
-        "spannungL2": true,
-        "spannungL3": true,
-        "stromL1": true,
-        "stromL2": true,
-        "stromL3": true,
-        "leistungsfaktor": true,
-        "bezugHeute": true,
-        "bezugGestern": true,
-        "bezugMonat": true,
-        "bezugVormonat": true,
-        "bezugJahr": true,
-        "bezugVorjahr": true,
-        "einspeisungHeute": true,
-        "einspeisungGestern": true,
-        "einspeisungMonat": true,
-        "einspeisungVormonat": true,
-        "einspeisungJahr": true,
-        "einspeisungVorjahr": true
+    "titleLang": {
+      "en": "Netz Niederösterreich Smart Meter",
+      "de": "Netz Niederösterreich Smart Meter",
+      "ru": "Умный счетчик Netz Niederösterreich",
+      "pt": "Medidor inteligente Netz Niederösterreich",
+      "nl": "Netz Niederösterreich slimme meter",
+      "fr": "Compteur intelligent Netz Niederösterreich",
+      "it": "Netz Niederösterreich Contatore intelligente",
+      "es": "Medidor inteligente Netz Niederösterreich",
+      "pl": "Inteligentny licznik Netz Niederösterreich",
+      "uk": "Розумний лічильник Netz Niederösterreich",
+      "zh-cn": "Netz Niederösterreich 智能电表"
     },
-    "objects": [],
-    "instanceObjects": [
-        {
-            "_id": "info",
-            "type": "channel",
-            "common": {
-                "name": "Information"
-            },
-            "native": {}
-        },
-        {
-            "_id": "info.connection",
-            "type": "state",
-            "common": {
-                "name": "Connection status",
-                "type": "boolean",
-                "role": "indicator.connected",
-                "read": true,
-                "write": false,
-                "def": false
-            },
-            "native": {}
-        }
+    "desc": {
+      "en": "Local reading of Netz Niederösterreich smart meters via M-Bus and encrypted DLMS/COSEM",
+      "de": "Lokale Auslesung der Smart Meter der Netz Niederösterreich über M-Bus und verschlüsseltes DLMS/COSEM",
+      "ru": "Локальное считывание интеллектуальных счетчиков Netz Niederösterreich через M-Bus и зашифрованное DLMS/COSEM",
+      "pt": "Leitura local de medidores inteligentes Netz Niederösterreich via M-Bus e DLMS/COSEM criptografado",
+      "nl": "Lokaal uitlezen van slimme meters van Netz Niederösterreich via M-Bus en gecodeerde DLMS/COSEM",
+      "fr": "Relevé local des compteurs intelligents de Netz Niederösterreich via M-Bus et DLMS/COSEM crypté",
+      "it": "Lettura locale dei contatori intelligenti Netz Niederösterreich tramite M-Bus e DLMS/COSEM crittografato",
+      "es": "Lectura local de contadores inteligentes de Netz Niederösterreich a través de M-Bus y DLMS/COSEM cifrados",
+      "pl": "Lokalny odczyt inteligentnych liczników Netz Niederösterreich za pośrednictwem M-Bus i szyfrowanego DLMS/COSEM",
+      "uk": "Локальне зчитування розумних лічильників Netz Niederösterreich через M-Bus і зашифрований DLMS/COSEM",
+      "zh-cn": "通过 M-Bus 和加密的 DLMS/COSEM 本地读取 Netz Niederösterreich 智能电表"
+    },
+    "authors": [
+      "Sierra83 <richter.sri@gmail.com>"
     ],
-    "encryptedNative": [
-        "evnKey"
+    "keywords": [
+      "smartmeter",
+      "netz-noe",
+      "evn",
+      "kaifa",
+      "ma309",
+      "mbus",
+      "dlms",
+      "cosem",
+      "energy",
+      "electricity",
+      "austria"
     ],
-    "protectedNative": [
-        "evnKey"
-    ]
+    "licenseInformation": {
+      "type": "free",
+      "license": "GPL-3.0-only"
+    },
+    "platform": "Javascript/Node.js",
+    "icon": "netz-noe.png",
+    "enabled": true,
+    "extIcon": "https://raw.githubusercontent.com/Sierra83/ioBroker.netz-noe/main/admin/netz-noe.png",
+    "readme": "https://github.com/Sierra83/ioBroker.netz-noe/blob/main/README.md",
+    "loglevel": "info",
+    "tier": 3,
+    "mode": "daemon",
+    "type": "energy",
+    "compact": true,
+    "connectionType": "local",
+    "dataSource": "push",
+    "adminUI": {
+      "config": "json"
+    },
+    "dependencies": [
+      {
+        "js-controller": ">=6.0.11"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=7.6.20"
+      }
+    ],
+    "messagebox": true,
+    "os": [
+      "linux"
+    ],
+    "osDependencies": {
+      "linux": [
+        "python3",
+        "python3-serial",
+        "python3-cryptography"
+      ]
+    },
+    "supportedMessages": {
+      "help": true,
+      "custom": true
+    }
+  },
+  "native": {
+    "port": "/dev/ttyUSB0",
+    "baudrate": 2400,
+    "evnKey": "",
+    "timeout": 30,
+    "debug": false,
+    "bezug": true,
+    "einspeisung": true,
+    "momentanleistungP": true,
+    "momentanleistungN": true,
+    "wirkleistungGesamt": true,
+    "spannungL1": true,
+    "spannungL2": true,
+    "spannungL3": true,
+    "stromL1": true,
+    "stromL2": true,
+    "stromL3": true,
+    "leistungsfaktor": true,
+    "bezugHeute": true,
+    "bezugGestern": true,
+    "bezugMonat": true,
+    "bezugVormonat": true,
+    "bezugJahr": true,
+    "bezugVorjahr": true,
+    "einspeisungHeute": true,
+    "einspeisungGestern": true,
+    "einspeisungMonat": true,
+    "einspeisungVormonat": true,
+    "einspeisungJahr": true,
+    "einspeisungVorjahr": true
+  },
+  "objects": [],
+  "instanceObjects": [
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": "Information"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "name": "Connection status",
+        "type": "boolean",
+        "role": "indicator.connected",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    }
+  ],
+  "encryptedNative": [
+    "evnKey"
+  ],
+  "protectedNative": [
+    "evnKey"
+  ]
 }
