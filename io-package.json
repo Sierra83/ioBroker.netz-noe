@@ -1,168 +1,181 @@
 {
-    "common": {
-        "name": "netz-noe",
-        "version": "0.1.1",
-        "news": {
-            "0.1.1": {
-                "en": "Replaced Python virtual environment with system dependencies.\nRemoved npm postinstall script.",
-                "de": "Ersetzte die Python-Umgebung durch Systemabhängigkeiten.\nNPM-Postinstall-Skript entfernt.",
-                "ru": "Виртуальная среда Python заменена системными зависимостями.\nУдален скрипт npm postinstall.",
-                "pt": "Substituiu o ambiente virtual Python por dependências de sistema.\nRemovido o script npm postinstall.",
-                "nl": "De virtuele Python-omgeving is vervangen door systeemafhankelijkheden.\nHet npm postinstall-script is verwijderd.",
-                "fr": "Environnement virtuel Python remplacé par des dépendances système.\nScript npm postinstall supprimé.",
-                "it": "Ha sostituito l'ambiente virtuale Python con dipendenze di sistema.\nScript npm postinstall rimosso.",
-                "es": "Sustituyó el entorno virtual Python por dependencias del sistema.\nSe quitó el guion postinstall de npm.",
-                "pl": "Zastąpiono środowisko wirtualne Pythona zależnościami systemowymi.\nUsunięto skrypt postinstall npm.",
-                "uk": "Замінено віртуальне середовище Python системними залежностями.\nВилучено скрипт після встановлення npm.",
-                "zh-cn": "用系统依赖项替换了 Python 虚拟环境。\n删除了 npm 安装后脚本。"
-            }
-        },
-        "titleLang": {
-            "en": "Netz Niederösterreich Smart Meter",
-            "de": "Netz Niederösterreich Smart Meter",
-            "ru": "Умный счетчик Netz Niederösterreich",
-            "pt": "Medidor inteligente Netz Niederösterreich",
-            "nl": "Netz Niederösterreich slimme meter",
-            "fr": "Compteur intelligent Netz Niederösterreich",
-            "it": "Netz Niederösterreich Contatore intelligente",
-            "es": "Medidor inteligente Netz Niederösterreich",
-            "pl": "Inteligentny licznik Netz Niederösterreich",
-            "uk": "Розумний лічильник Netz Niederösterreich",
-            "zh-cn": "Netz Niederösterreich 智能电表"
-        },
-        "desc": {
-            "en": "Local reading of Netz Niederösterreich smart meters via M-Bus and encrypted DLMS/COSEM",
-            "de": "Lokale Auslesung der Smart Meter der Netz Niederösterreich über M-Bus und verschlüsseltes DLMS/COSEM",
-            "ru": "Локальное считывание интеллектуальных счетчиков Netz Niederösterreich через M-Bus и зашифрованное DLMS/COSEM",
-            "pt": "Leitura local de medidores inteligentes Netz Niederösterreich via M-Bus e DLMS/COSEM criptografado",
-            "nl": "Lokaal uitlezen van slimme meters van Netz Niederösterreich via M-Bus en gecodeerde DLMS/COSEM",
-            "fr": "Relevé local des compteurs intelligents de Netz Niederösterreich via M-Bus et DLMS/COSEM crypté",
-            "it": "Lettura locale dei contatori intelligenti Netz Niederösterreich tramite M-Bus e DLMS/COSEM crittografato",
-            "es": "Lectura local de contadores inteligentes de Netz Niederösterreich a través de M-Bus y DLMS/COSEM cifrados",
-            "pl": "Lokalny odczyt inteligentnych liczników Netz Niederösterreich za pośrednictwem M-Bus i szyfrowanego DLMS/COSEM",
-            "uk": "Локальне зчитування розумних лічильників Netz Niederösterreich через M-Bus і зашифрований DLMS/COSEM",
-            "zh-cn": "通过 M-Bus 和加密的 DLMS/COSEM 本地读取 Netz Niederösterreich 智能电表"
-        },
-        "authors": [
-            "Sierra83 <richter.sri@gmail.com>"
-        ],
-        "keywords": [
-            "smartmeter",
-            "netz-noe",
-            "evn",
-            "kaifa",
-            "ma309",
-            "mbus",
-            "dlms",
-            "cosem",
-            "energy",
-            "electricity",
-            "austria"
-        ],
-        "licenseInformation": {
-            "type": "free",
-            "license": "GPL-3.0-only"
-        },
-        "platform": "Javascript/Node.js",
-        "icon": "netz-noe.png",
-        "enabled": true,
-        "extIcon": "https://raw.githubusercontent.com/Sierra83/ioBroker.netz-noe/main/admin/netz-noe.png",
-        "readme": "https://github.com/Sierra83/ioBroker.netz-noe/blob/main/README.md",
-        "loglevel": "info",
-        "tier": 3,
-        "mode": "daemon",
-        "type": "energy",
-        "compact": true,
-        "connectionType": "local",
-        "dataSource": "push",
-        "adminUI": {
-            "config": "json"
-        },
-        "dependencies": [
-            {
-                "js-controller": ">=6.0.11"
-            }
-        ],
-        "globalDependencies": [
-            {
-                "admin": ">=7.6.20"
-            }
-        ],
-        "messagebox": true,
-        "os": [
-            "linux"
-        ],
-        "osDependencies": {
-            "linux": [
-                "python3",
-                "python3-serial",
-                "python3-cryptography"
-            ]
-        },
-        "supportedMessages": {
-            "help": true,
-            "custom": true
-        }
+  "common": {
+    "name": "netz-noe",
+    "version": "0.1.2",
+    "news": {
+      "0.1.2": {
+        "en": "Removed unpublished development versions from release metadata.\nPrepared automated npm releases with Trusted Publishing.\nArchived internal development changelog.",
+        "de": "Unveröffentlichte Entwicklerversionen aus Release-Metadaten entfernt.\nAutomatisierte NPM-Releases mit Trusted Publishing.\nArchiviertes internes Entwicklungsprotokoll.",
+        "ru": "Неопубликованные версии для разработчиков удалены из метаданных релиза.\nГотовые автоматизированные релизы npm с помощью Trusted Publishing\nАрхивный журнал изменений внутренней разработки.",
+        "pt": "Removemos versões inéditas de desenvolvimento dos metadados.\nPreparou versões npm automáticas com Trusted Publishing.\nRegistro de mudanças interno arquivado.",
+        "nl": "Ongepubliceerde ontwikkelingsversies verwijderd uit de metagegevens van de release.\nMet Trusted Publishing hebben we geautomatiseerde npm-releases voorbereid.\nGearchiveerd wijzigingslogboek voor interne ontwikkeling.",
+        "fr": "Les versions de développement inédites ont été supprimées des métadonnées.\nDes versions NPM automatisées ont été préparées avec Trusted Publishing.\nChangelog du développement interne archivé.",
+        "it": "Rimosse le versioni di sviluppo inedite dai metadati di rilascio.\nVersioni npm automatiche preparate con Trusted Publishing.\nChangelog di sviluppo interno archiviato.",
+        "es": "Se quitaron las versiones de desarrollo inéditas de los metadatos.\nPreparó lanzamientos automáticos de npm con Trusted Publishing.\nRegistro de cambios de desarrollo interno archivado.",
+        "pl": "Usunięto niepublikowane wersje programistyczne z metadanych wersji.\nPrzygotowywane automatyczne wydania npm z Trusted Publishing.\nZarchiwizowany wewnętrzny dziennik zmian rozwoju.",
+        "uk": "Видалені неопубліковані версії розробки з метаданих випуску.\nПідготовлені автоматизовані випуски npm за допомогою Trusted Publishing.\nАрхівований внутрішній журнал змін розробки.",
+        "zh-cn": "从发行版元数据中删除了未发布的开发版本。\n使用 “可信发布” 准备自动发布 npm 版本。\n存档的内部开发变更日志。"
+      },
+      "0.1.1": {
+        "en": "Replaced Python virtual environment with system dependencies.\nRemoved npm postinstall script.",
+        "de": "Ersetzte die Python-Umgebung durch Systemabhängigkeiten.\nNPM-Postinstall-Skript entfernt.",
+        "ru": "Виртуальная среда Python заменена системными зависимостями.\nУдален скрипт npm postinstall.",
+        "pt": "Substituiu o ambiente virtual Python por dependências de sistema.\nRemovido o script npm postinstall.",
+        "nl": "De virtuele Python-omgeving is vervangen door systeemafhankelijkheden.\nHet npm postinstall-script is verwijderd.",
+        "fr": "Environnement virtuel Python remplacé par des dépendances système.\nScript npm postinstall supprimé.",
+        "it": "Ha sostituito l'ambiente virtuale Python con dipendenze di sistema.\nScript npm postinstall rimosso.",
+        "es": "Sustituyó el entorno virtual Python por dependencias del sistema.\nSe quitó el guion postinstall de npm.",
+        "pl": "Zastąpiono środowisko wirtualne Pythona zależnościami systemowymi.\nUsunięto skrypt postinstall npm.",
+        "uk": "Замінено віртуальне середовище Python системними залежностями.\nВилучено скрипт після встановлення npm.",
+        "zh-cn": "用系统依赖项替换了 Python 虚拟环境。\n删除了 npm 安装后脚本。"
+      }
     },
-    "native": {
-        "port": "/dev/ttyUSB0",
-        "baudrate": 2400,
-        "evnKey": "",
-        "timeout": 30,
-        "debug": false,
-        "bezug": true,
-        "einspeisung": true,
-        "momentanleistungP": true,
-        "momentanleistungN": true,
-        "wirkleistungGesamt": true,
-        "spannungL1": true,
-        "spannungL2": true,
-        "spannungL3": true,
-        "stromL1": true,
-        "stromL2": true,
-        "stromL3": true,
-        "leistungsfaktor": true,
-        "bezugHeute": true,
-        "bezugGestern": true,
-        "bezugMonat": true,
-        "bezugVormonat": true,
-        "bezugJahr": true,
-        "bezugVorjahr": true,
-        "einspeisungHeute": true,
-        "einspeisungGestern": true,
-        "einspeisungMonat": true,
-        "einspeisungVormonat": true,
-        "einspeisungJahr": true,
-        "einspeisungVorjahr": true
+    "titleLang": {
+      "en": "Netz Niederösterreich Smart Meter",
+      "de": "Netz Niederösterreich Smart Meter",
+      "ru": "Умный счетчик Netz Niederösterreich",
+      "pt": "Medidor inteligente Netz Niederösterreich",
+      "nl": "Netz Niederösterreich slimme meter",
+      "fr": "Compteur intelligent Netz Niederösterreich",
+      "it": "Netz Niederösterreich Contatore intelligente",
+      "es": "Medidor inteligente Netz Niederösterreich",
+      "pl": "Inteligentny licznik Netz Niederösterreich",
+      "uk": "Розумний лічильник Netz Niederösterreich",
+      "zh-cn": "Netz Niederösterreich 智能电表"
     },
-    "objects": [],
-    "instanceObjects": [
-        {
-            "_id": "info",
-            "type": "channel",
-            "common": {
-                "name": "Information"
-            },
-            "native": {}
-        },
-        {
-            "_id": "info.connection",
-            "type": "state",
-            "common": {
-                "name": "Connection status",
-                "type": "boolean",
-                "role": "indicator.connected",
-                "read": true,
-                "write": false,
-                "def": false
-            },
-            "native": {}
-        }
+    "desc": {
+      "en": "Local reading of Netz Niederösterreich smart meters via M-Bus and encrypted DLMS/COSEM",
+      "de": "Lokale Auslesung der Smart Meter der Netz Niederösterreich über M-Bus und verschlüsseltes DLMS/COSEM",
+      "ru": "Локальное считывание интеллектуальных счетчиков Netz Niederösterreich через M-Bus и зашифрованное DLMS/COSEM",
+      "pt": "Leitura local de medidores inteligentes Netz Niederösterreich via M-Bus e DLMS/COSEM criptografado",
+      "nl": "Lokaal uitlezen van slimme meters van Netz Niederösterreich via M-Bus en gecodeerde DLMS/COSEM",
+      "fr": "Relevé local des compteurs intelligents de Netz Niederösterreich via M-Bus et DLMS/COSEM crypté",
+      "it": "Lettura locale dei contatori intelligenti Netz Niederösterreich tramite M-Bus e DLMS/COSEM crittografato",
+      "es": "Lectura local de contadores inteligentes de Netz Niederösterreich a través de M-Bus y DLMS/COSEM cifrados",
+      "pl": "Lokalny odczyt inteligentnych liczników Netz Niederösterreich za pośrednictwem M-Bus i szyfrowanego DLMS/COSEM",
+      "uk": "Локальне зчитування розумних лічильників Netz Niederösterreich через M-Bus і зашифрований DLMS/COSEM",
+      "zh-cn": "通过 M-Bus 和加密的 DLMS/COSEM 本地读取 Netz Niederösterreich 智能电表"
+    },
+    "authors": [
+      "Sierra83 <richter.sri@gmail.com>"
     ],
-    "encryptedNative": [
-        "evnKey"
+    "keywords": [
+      "smartmeter",
+      "netz-noe",
+      "evn",
+      "kaifa",
+      "ma309",
+      "mbus",
+      "dlms",
+      "cosem",
+      "energy",
+      "electricity",
+      "austria"
     ],
-    "protectedNative": [
-        "evnKey"
-    ]
+    "licenseInformation": {
+      "type": "free",
+      "license": "GPL-3.0-only"
+    },
+    "platform": "Javascript/Node.js",
+    "icon": "netz-noe.png",
+    "enabled": true,
+    "extIcon": "https://raw.githubusercontent.com/Sierra83/ioBroker.netz-noe/main/admin/netz-noe.png",
+    "readme": "https://github.com/Sierra83/ioBroker.netz-noe/blob/main/README.md",
+    "loglevel": "info",
+    "tier": 3,
+    "mode": "daemon",
+    "type": "energy",
+    "compact": true,
+    "connectionType": "local",
+    "dataSource": "push",
+    "adminUI": {
+      "config": "json"
+    },
+    "dependencies": [
+      {
+        "js-controller": ">=6.0.11"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=7.6.20"
+      }
+    ],
+    "messagebox": true,
+    "os": [
+      "linux"
+    ],
+    "osDependencies": {
+      "linux": [
+        "python3",
+        "python3-serial",
+        "python3-cryptography"
+      ]
+    },
+    "supportedMessages": {
+      "help": true,
+      "custom": true
+    }
+  },
+  "native": {
+    "port": "/dev/ttyUSB0",
+    "baudrate": 2400,
+    "evnKey": "",
+    "timeout": 30,
+    "debug": false,
+    "bezug": true,
+    "einspeisung": true,
+    "momentanleistungP": true,
+    "momentanleistungN": true,
+    "wirkleistungGesamt": true,
+    "spannungL1": true,
+    "spannungL2": true,
+    "spannungL3": true,
+    "stromL1": true,
+    "stromL2": true,
+    "stromL3": true,
+    "leistungsfaktor": true,
+    "bezugHeute": true,
+    "bezugGestern": true,
+    "bezugMonat": true,
+    "bezugVormonat": true,
+    "bezugJahr": true,
+    "bezugVorjahr": true,
+    "einspeisungHeute": true,
+    "einspeisungGestern": true,
+    "einspeisungMonat": true,
+    "einspeisungVormonat": true,
+    "einspeisungJahr": true,
+    "einspeisungVorjahr": true
+  },
+  "objects": [],
+  "instanceObjects": [
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": "Information"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "name": "Connection status",
+        "type": "boolean",
+        "role": "indicator.connected",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    }
+  ],
+  "encryptedNative": [
+    "evnKey"
+  ],
+  "protectedNative": [
+    "evnKey"
+  ]
 }
