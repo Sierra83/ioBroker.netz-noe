@@ -223,6 +223,10 @@ Product names and trademarks are used solely for identification.
 Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+
+- Updated maintainer contact email address.
 ### 0.1.2 (2027-01-01)
 
 - Removed unpublished development versions from release metadata.
