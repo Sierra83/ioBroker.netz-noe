@@ -220,24 +220,20 @@ EVN or Kaifa.
 
 Product names and trademarks are used solely for identification.
 
+Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
+
 ## Changelog
+
+### **WORK IN PROGRESS**
+
+- Removed unpublished development versions from release metadata.
+- Prepared automated npm releases with Trusted Publishing.
+- Archived internal development changelog.
+
 ### 0.1.1 (2027-01-01)
 
 - Replaced Python virtual environment with system dependencies.
 - Removed npm postinstall script.
-
-### 0.1.0 (2026-12-31)
-
-- Added support for Kaifa MA309 smart meters.
-- Added an independent encrypted DLMS/COSEM decoder.
-- Removed the Gurux DLMS dependency.
-- Added automatic Python dependency installation.
-- Added serial device detection and configurable baud rates.
-- Added selectable measurements and energy counters.
-- Added persistent energy counter references.
-- Added automatic reconnection and process monitoring.
-- Added translations for all 11 ioBroker languages.
-- Added automated JavaScript and Python tests.
 
 ## License
 

@@ -56,7 +56,8 @@
     "LICENSE",
     "main.js",
     "python/smartmeter.py",
-    "python/dlms_decoder.py"
+    "python/dlms_decoder.py",
+    "CHANGELOG_OLD.md"
   ],
   "scripts": {
     "test:unit": "mocha --config test/mocharc.custom.json \"{!(node_modules|test)/**/*.test.js,*.test.js,test/**/test!(PackageFiles|Startup).js}\" && npm run test:python",
