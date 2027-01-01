@@ -238,7 +238,7 @@ Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
 GNU General Public License v3.0 only (GPL-3.0-only).
 
-Copyright (c) 2026-2027 Sierra83 <richter.sri@gmail.com>
+Copyright (c) 2026-2027 Sierra83 <richter.dev83@gmail.com>
 
 See the [LICENSE](LICENSE) file for the full license text.
 

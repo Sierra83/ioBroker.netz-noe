@@ -4,7 +4,7 @@
   "description": "Local reading of Netz Niederösterreich smart meters via M-Bus and encrypted DLMS/COSEM",
   "author": {
     "name": "Sierra83",
-    "email": "richter.sri@gmail.com"
+    "email": "richter.dev83@gmail.com"
   },
   "contributors": [],
   "homepage": "https://github.com/Sierra83/ioBroker.netz-noe",
