@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "netz-noe",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "news": {
+      "0.1.3": {
+        "en": "Updated maintainer contact email address.",
+        "de": "E-Mail-Adresse des Betreuers geändert.",
+        "ru": "Обновленный адрес электронной почты контактного специалиста по обслуживанию.",
+        "pt": "E-mail de contato do mantenedor atualizado.",
+        "nl": "E-mailadres voor contact met de onderhouder bijgewerkt.",
+        "fr": "Adresse e-mail du responsable mise à jour.",
+        "it": "Indirizzo email aggiornato del manutentore.",
+        "es": "Correo de contacto del mantenedor actualizado.",
+        "pl": "Zaktualizowany adres e-mail kontaktowy opiekuna.",
+        "uk": "Оновлена контактна адреса електронної пошти адміністратора.",
+        "zh-cn": "更新了维护者联系电子邮件地址。"
+      },
       "0.1.2": {
         "en": "Removed unpublished development versions from release metadata.\nPrepared automated npm releases with Trusted Publishing.\nArchived internal development changelog.",
         "de": "Unveröffentlichte Entwicklerversionen aus Release-Metadaten entfernt.\nAutomatisierte NPM-Releases mit Trusted Publishing.\nArchiviertes internes Entwicklungsprotokoll.",
