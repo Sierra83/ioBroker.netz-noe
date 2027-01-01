@@ -47,7 +47,7 @@ The decoder does not require the Gurux DLMS library.
 - Node.js 22 or newer
 - ioBroker js-controller 6.0.11 or newer
 - ioBroker Admin 7.6.20 or newer
-- Python 3 with virtual environment and pip support
+- Python 3 with pySerial and cryptography
 - Compatible USB M-Bus interface
 - Activated smart meter customer interface
 - Personal 128-bit smart meter decryption key
@@ -59,11 +59,12 @@ On Debian-based systems, the following system packages
 are required:
 
 - `python3`
-- `python3-venv`
-- `python3-pip`
+- `python3-serial`
+- `python3-cryptography`
 
-The required Python libraries are installed automatically
-in a dedicated virtual environment.
+System dependencies are declared in `io-package.json`.
+ioBroker installs them on supported systems when permissions allow.
+No virtual environment or pip installation is required.
 
 ## Installation
 
@@ -220,6 +221,11 @@ EVN or Kaifa.
 Product names and trademarks are used solely for identification.
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+
+- Replaced Python virtual environment with system dependencies.
+- Removed npm postinstall script.
 ### 0.1.0 (2026-12-31)
 
 - Added support for Kaifa MA309 smart meters.
@@ -237,7 +243,7 @@ Product names and trademarks are used solely for identification.
 
 GNU General Public License v3.0 only (GPL-3.0-only).
 
-Copyright (c) 2026 Sierra83
+Copyright (c) 2026-2027 Sierra83 <richter.sri@gmail.com>
 
 See the [LICENSE](LICENSE) file for the full license text.
 

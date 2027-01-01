@@ -56,8 +56,6 @@
     "LICENSE",
     "main.js",
     "python/smartmeter.py",
-    "python/requirements.txt",
-    "python/install.sh",
     "python/dlms_decoder.py"
   ],
   "scripts": {
@@ -69,8 +67,7 @@
     "lint": "eslint -c eslint.config.mjs .",
     "translate": "translate-adapter",
     "release": "release-script",
-    "postinstall": "bash python/install.sh",
-    "test:python": "python/venv/bin/python -m unittest discover -s python -p 'test_*.py' -v"
+    "test:python": "/usr/bin/python3 -m unittest discover -s python -p 'test_*.py' -v"
   },
   "bugs": {
     "url": "https://github.com/Sierra83/ioBroker.netz-noe/issues"

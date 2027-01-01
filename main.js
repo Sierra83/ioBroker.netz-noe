@@ -610,7 +610,7 @@ class NetzNoe extends utils.Adapter {
             return;
         }
 
-        const executable = path.join(__dirname, "python", "venv", "bin", "python");
+        const executable = "/usr/bin/python3";
         const script = path.join(__dirname, "python", "smartmeter.py");
         const args = [
             "-u",

@@ -26,9 +26,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.11'
+      - name: Install system Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3 python3-serial python3-cryptography
 
       - uses: ioBroker/testing-action-check@v2
         with:
@@ -50,9 +51,10 @@ jobs:
         os: [ubuntu-latest]
 
     steps:
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.11'
+      - name: Install system Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3 python3-serial python3-cryptography
 
       - uses: ioBroker/testing-action-adapter@v1
         with:
