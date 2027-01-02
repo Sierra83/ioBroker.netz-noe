@@ -44,5 +44,9 @@
     "Previous month": "Previous month",
     "Current year": "Current year",
     "Previous year": "Previous year",
-    "Grid export": "Grid export"
+    "Grid export": "Grid export",
+    "Peak power": "Peak power",
+    "15-minute average power": "15-minute average power",
+    "Import peak power (kW)": "Import peak power (kW)",
+    "Export peak power (kW)": "Export peak power (kW)"
 }

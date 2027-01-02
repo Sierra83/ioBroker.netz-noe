@@ -290,6 +290,69 @@ describe("Netz Niederösterreich Smart Meter", () => {
         assert.equal(adapter.states[storage], undefined);
     });
 
+    it("creates and publishes separately enabled peak power objects", async () => {
+        const adapter = createAdapter();
+        adapter.config.bezugSpitzenleistung = true;
+        await adapter.createObjects();
+
+        assert.equal(adapter.objects["Spitzenleistung"].type, "folder");
+        const prefix = "Spitzenleistung.Bezug.";
+        assert.equal(adapter.objects[prefix + "Monat"].common.unit, "kW");
+        assert.equal(adapter.objects[prefix + "Monat"].common.write, false);
+        assert.equal(adapter.objects["Spitzenleistung.Einspeisung.Monat"], undefined);
+
+        const start = Date.parse("2027-01-01T00:00:00+01:00");
+        for (let elapsed = 0; elapsed <= 900000; elapsed += 5000) {
+            const meterTimestamp = new Date(start + elapsed).toISOString();
+            await adapter.processMessage(JSON.stringify({
+                type: "data",
+                meterTimestamp,
+                values: readings(1000 + (4 * elapsed) / 3600000, 2000 + (2 * elapsed) / 3600000),
+            }), start + elapsed + 2000);
+        }
+
+        assert.equal(adapter.states[prefix + "Monat"], 4);
+        assert.equal(adapter.states[prefix + "Monat_Zeitpunkt"], start);
+        assert.equal(adapter.states[prefix + "Monat_Vollstaendig"], true);
+        assert.equal(adapter.states[prefix + "ViertelstundeLetzte"], 4);
+        assert.equal(adapter.states["Spitzenleistung.Einspeisung.Monat"], undefined);
+        assert.equal(adapter.states["Spitzenleistung.Zeitquelle"], "meter");
+        assert.equal(adapter.states["info.lastUpdate"], start + 902000);
+
+        const next = createAdapter();
+        next.config.bezugSpitzenleistung = true;
+        next.config.einspeisungSpitzenleistung = true;
+        next.restorePeaks(adapter.states["Intern.Spitzenleistung"]);
+        await next.processMessage(JSON.stringify({
+            type: "data",
+            meterTimestamp: new Date(start + 905000).toISOString(),
+            values: readings(1001.005, 2000.505),
+        }), start + 907000);
+
+        assert.equal(next.states[prefix + "Monat"], 4);
+        assert.equal(next.states["Spitzenleistung.Einspeisung.Monat"], 2);
+        assert.equal(next.states[prefix + "ViertelstundeAktuell"], 3.6);
+    });
+
+    it("leaves peak states disabled by default and safely falls back to the host clock", async () => {
+        const adapter = createAdapter();
+        await adapter.createObjects();
+        await send(adapter, readings(1000, 2000), "2027-01-01T00:00:00+01:00");
+        assert.equal(adapter.states["Intern.Spitzenleistung"], undefined);
+        assert.equal(adapter.objects["Spitzenleistung"], undefined);
+
+        adapter.config.einspeisungSpitzenleistung = true;
+        const start = Date.parse("2027-01-01T00:00:00+01:00");
+        await adapter.processMessage(JSON.stringify({
+            type: "data",
+            meterTimestamp: "2020-01-01T00:00:00Z",
+            values: readings(1000, 2000),
+        }), start);
+        assert.equal(adapter.states["Spitzenleistung.Zeitquelle"], "host");
+        await send(adapter, readings(1000, 2000.005), "2027-01-01T00:00:05+01:00");
+        assert.equal(adapter.states["Spitzenleistung.Einspeisung.ViertelstundeAktuell"], 3.6);
+    });
+
     it("redacts the decryption key and disconnects on shutdown", async () => {
         const adapter = await newYearAdapter();
 

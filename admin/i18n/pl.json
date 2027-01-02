@@ -44,5 +44,9 @@
     "Voltage L1 (V)": "Napięcie L1 (V)",
     "Voltage L2 (V)": "Napięcie L2 (V)",
     "Voltage L3 (V)": "Napięcie L3 (V)",
-    "Yesterday": "Wczoraj"
+    "Yesterday": "Wczoraj",
+    "Peak power": "Moc szczytowa",
+    "15-minute average power": "Średnia moc 15-minutowa",
+    "Import peak power (kW)": "Szczytowa moc poboru (kW)",
+    "Export peak power (kW)": "Szczytowa moc oddawania (kW)"
 }

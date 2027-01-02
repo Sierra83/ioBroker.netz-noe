@@ -5,6 +5,7 @@ const { spawn } = require("node:child_process");
 const path = require("node:path");
 const readline = require("node:readline");
 const fs = require("node:fs").promises;
+const { updatePeak, currentAverage, isPeakRecord } = require("./lib/peak-power");
 
 // The existing object IDs and configuration keys must remain stable.
 /** @type {Array<[string, keyof ioBroker.AdapterConfig, string, string, string]>} */
@@ -88,6 +89,7 @@ const RESTART_DELAY_MS = 5000;
 const WATCHDOG_INTERVAL_MS = 5000;
 const PERIOD_TRANSITION_GAP_MS = 15000;
 const ERROR_LOG_INTERVAL_MS = 60000;
+const MAX_METER_CLOCK_SKEW_MS = 120000;
 
 /**
  * Calendar period used by the energy counters.
@@ -271,6 +273,12 @@ class NetzNoe extends utils.Adapter {
          * @type {EnergyCounters}
          */
         this.counters = {};
+        /**
+         * Stored quarter-hour and monthly peak references.
+         *
+         * @type {Partial<Record<DirectionId, import("./lib/peak-power").PeakRecord>>}
+         */
+        this.peakRecords = {};
         /**
          * Sequential execution queue.
          *
@@ -485,6 +493,7 @@ class NetzNoe extends utils.Adapter {
         }
 
         await this.ensureState("Intern.Referenzwerte", "Stored reference values", "string", "json");
+        await this.createPeakObjects();
         await this.ensureState("info.lastUpdate", "Last valid telegram", "number", "value.time");
         await this.ensureState("info.lastError", "Last error", "string", "text");
 
@@ -538,6 +547,73 @@ class NetzNoe extends utils.Adapter {
         }
     }
 
+    /**
+     * @returns {boolean} Whether at least one peak direction is enabled.
+     */
+    peakEnabled() {
+        return Boolean(this.config.bezugSpitzenleistung || this.config.einspeisungSpitzenleistung);
+    }
+
+    async createPeakObjects() {
+        if (!this.peakEnabled()) {
+            return;
+        }
+
+        await this.setObjectNotExistsAsync("Spitzenleistung", {
+            type: "folder",
+            common: { name: "Quarter-hour peak power" },
+            native: {},
+        });
+        await this.ensureState("Spitzenleistung.Zeitquelle", "Time source (meter or host)", "string", "text");
+        await this.ensureState("Intern.Spitzenleistung", "Stored peak power references", "string", "json");
+
+        for (const direction of DIRECTIONS) {
+            if (
+                !(direction.id === "Bezug" ? this.config.bezugSpitzenleistung : this.config.einspeisungSpitzenleistung)
+            ) {
+                continue;
+            }
+
+            const prefix = `Spitzenleistung.${direction.id}`;
+            const role = direction.id === "Bezug" ? "value.power.consumed" : "value.power.produced";
+            await this.ensureChannel(prefix, direction.name);
+            for (const [id, name] of [
+                ["ViertelstundeAktuell", "Current quarter average so far"],
+                ["ViertelstundeLetzte", "Last completed quarter average"],
+                ["Monat", "Current month peak"],
+                ["Vormonat", "Previous month peak"],
+            ]) {
+                await this.ensureState(`${prefix}.${id}`, `${direction.name} - ${name}`, "number", role, "kW");
+                await this.ensureState(`${prefix}.${id}_Vollstaendig`, `${name} complete`, "boolean", "indicator");
+            }
+            for (const [id, name] of [
+                ["Monat_Zeitpunkt", "Current month peak quarter start"],
+                ["Vormonat_Zeitpunkt", "Previous month peak quarter start"],
+            ]) {
+                await this.ensureState(`${prefix}.${id}`, name, "number", "value.time");
+            }
+        }
+    }
+
+    /**
+     * @param {string} json - Stored peak references.
+     */
+    restorePeaks(json) {
+        /** @type {unknown} */
+        const saved = JSON.parse(json);
+        if (!isRecord(saved)) {
+            throw new Error("Invalid peak reference structure.");
+        }
+        for (const direction of DIRECTIONS) {
+            const record = saved[direction.id];
+            if (isPeakRecord(record)) {
+                this.peakRecords[direction.id] = record;
+            } else if (record !== undefined) {
+                this.log.warn(`Ignoring invalid stored peak reference for ${direction.name}.`);
+            }
+        }
+    }
+
     async onReady() {
         await this.setStateChangedAsync("info.connection", false, true);
         await this.createObjects();
@@ -548,6 +624,17 @@ class NetzNoe extends utils.Adapter {
                 this.restoreCounters(saved.val);
             } catch (error) {
                 this.log.warn(`Unable to restore reference values: ${this.redact(errorMessage(error))}`);
+            }
+        }
+
+        if (this.peakEnabled()) {
+            const savedPeaks = await this.getStateAsync("Intern.Spitzenleistung");
+            if (typeof savedPeaks?.val === "string" && savedPeaks.val) {
+                try {
+                    this.restorePeaks(savedPeaks.val);
+                } catch (error) {
+                    this.log.warn(`Unable to restore peak references: ${this.redact(errorMessage(error))}`);
+                }
             }
         }
 
@@ -812,6 +899,16 @@ class NetzNoe extends utils.Adapter {
         }
 
         await this.updateEnergyCounters(values, receivedAt);
+        if (this.peakEnabled() && !this.stopping) {
+            const meterTime = typeof message.meterTimestamp === "string" ? Date.parse(message.meterTimestamp) : NaN;
+            const useMeterTime =
+                Number.isFinite(meterTime) && Math.abs(meterTime - receivedAt) <= MAX_METER_CLOCK_SKEW_MS;
+            await this.updatePeakCounters(
+                values,
+                useMeterTime ? meterTime : receivedAt,
+                useMeterTime ? "meter" : "host",
+            );
+        }
         if (!this.stopping) {
             await this.setStateChangedAsync("info.connection", true, true);
         }
@@ -907,6 +1004,55 @@ class NetzNoe extends utils.Adapter {
             await this.setStateChangedAsync("Intern.Referenzwerte", JSON.stringify(this.counters), true);
         }
 
+        for (const [id, value] of outputs) {
+            if (this.stopping) {
+                return;
+            }
+            await this.setStateChangedAsync(id, value, true);
+        }
+    }
+
+    /**
+     * @param {Record<string, number>} values - Cumulative energy readings.
+     * @param {number} timestamp - Sample timestamp in milliseconds.
+     * @param {import("./lib/peak-power").TimeSource} source - Timestamp source.
+     */
+    async updatePeakCounters(values, timestamp, source) {
+        /** @type {Array<[string, ioBroker.StateValue]>} */
+        const outputs = [];
+
+        for (const direction of DIRECTIONS) {
+            const record = updatePeak(this.peakRecords[direction.id], values[direction.id], timestamp, source);
+            this.peakRecords[direction.id] = record;
+
+            // Track both directions while at least one is enabled, so toggling
+            // an output does not silently discard its existing references.
+            if (
+                !(direction.id === "Bezug" ? this.config.bezugSpitzenleistung : this.config.einspeisungSpitzenleistung)
+            ) {
+                continue;
+            }
+
+            const prefix = `Spitzenleistung.${direction.id}`;
+            const current = currentAverage(record);
+            outputs.push(
+                [`${prefix}.ViertelstundeAktuell`, current],
+                [`${prefix}.ViertelstundeAktuell_Vollstaendig`, current !== null],
+                [`${prefix}.ViertelstundeLetzte`, record.lastQuarter],
+                [`${prefix}.ViertelstundeLetzte_Vollstaendig`, record.lastQuarter !== null],
+                [`${prefix}.Monat`, record.month.maximum],
+                [`${prefix}.Monat_Zeitpunkt`, record.month.timestamp],
+                [`${prefix}.Monat_Vollstaendig`, record.month.complete],
+                [`${prefix}.Vormonat`, record.previous?.maximum ?? null],
+                [`${prefix}.Vormonat_Zeitpunkt`, record.previous?.timestamp ?? null],
+                [`${prefix}.Vormonat_Vollstaendig`, record.previous?.complete ?? false],
+            );
+        }
+
+        if (!this.stopping) {
+            await this.setStateChangedAsync("Intern.Spitzenleistung", JSON.stringify(this.peakRecords), true);
+            await this.setStateChangedAsync("Spitzenleistung.Zeitquelle", source, true);
+        }
         for (const [id, value] of outputs) {
             if (this.stopping) {
                 return;

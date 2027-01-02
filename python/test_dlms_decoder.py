@@ -3,7 +3,9 @@
 import unittest
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-from dlms_decoder import decode_telegram
+from dlms_decoder import (
+    decode_telegram, decode_telegram_with_timestamp, meter_datetime
+)
 
 
 KEY = bytes(range(16))
@@ -55,13 +57,13 @@ def octets(value):
     return b"\x09" + length(len(value)) + value
 
 
-def notification(measurements):
+def notification(measurements, meter_time=TIMESTAMP):
 
     data = bytearray(b"\x0f\x00\x00\x00\x01")
 
     data += length(len(TIMESTAMP)) + TIMESTAMP
     data += b"\x02" + length(2 + 3 * len(measurements))
-    data += octets(TIMESTAMP)
+    data += octets(meter_time)
 
     for code, width, raw, scaler, unit in measurements:
 
@@ -93,9 +95,10 @@ def frame(marker, payload):
     )
 
 
-def telegram(measurements=MEASUREMENTS, security=0x20, tail=b""):
+def telegram(measurements=MEASUREMENTS, security=0x20, tail=b"",
+             meter_time=TIMESTAMP):
 
-    plain = notification(measurements) + tail
+    plain = notification(measurements, meter_time) + tail
 
     # Generate GCM ciphertext independently of the decoder.
     # This meter profile transmits only ciphertext, without the tag.
@@ -123,6 +126,28 @@ class TestDecoder(unittest.TestCase):
 
         self.assertEqual(len(packet), 282)
         self.assertEqual(decode_telegram(packet, KEY), EXPECTED)
+
+    def test_meter_timestamp_winter(self):
+        stamp = bytes.fromhex("07EA0C1F04060C2D00FFC400")
+        values, timestamp = decode_telegram_with_timestamp(
+            telegram(meter_time=stamp), KEY
+        )
+        self.assertEqual(values, EXPECTED)
+        self.assertEqual(timestamp, "2026-12-31T05:12:45+00:00")
+
+    def test_meter_timestamp_summer_and_repeated_hour(self):
+        summer = bytes.fromhex("07EB0A1F07021E0000FF8880")
+        winter = bytes.fromhex("07EB0A1F07021E0000FFC400")
+        self.assertEqual(meter_datetime(summer), "2027-10-31T00:30:00+00:00")
+        self.assertEqual(meter_datetime(winter), "2027-10-31T01:30:00+00:00")
+
+    def test_unusable_meter_timestamp_keeps_measurements(self):
+        values, timestamp = decode_telegram_with_timestamp(telegram(), KEY)
+        self.assertEqual(values, EXPECTED)
+        self.assertIsNone(timestamp)
+        self.assertIsNone(meter_datetime(bytes.fromhex("07EA0C1F04060C2D00FFC401")))
+        self.assertIsNone(meter_datetime(bytes.fromhex("07EA0D1F04060C2D00FFC400")))
+        self.assertIsNone(meter_datetime(b""))
 
     def test_obis_order(self):
 

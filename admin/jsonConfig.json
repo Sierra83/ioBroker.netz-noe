@@ -441,6 +441,41 @@
                     "xl": 6
                 }
             }
+        },
+        "peakPower": {
+            "type": "panel",
+            "label": "Peak power",
+            "items": {
+                "headerPeakPower": {
+                    "type": "header",
+                    "text": "15-minute average power",
+                    "size": 2,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "bezugSpitzenleistung": {
+                    "type": "checkbox",
+                    "label": "Import peak power (kW)",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                },
+                "einspeisungSpitzenleistung": {
+                    "type": "checkbox",
+                    "label": "Export peak power (kW)",
+                    "sm": 12,
+                    "xs": 12,
+                    "md": 6,
+                    "lg": 6,
+                    "xl": 6
+                }
+            }
         }
     }
 }

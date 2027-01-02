@@ -44,5 +44,9 @@
     "Voltage L1 (V)": "Tension L1 (V)",
     "Voltage L2 (V)": "Tension L2 (V)",
     "Voltage L3 (V)": "Tension L3 (V)",
-    "Yesterday": "Hier"
+    "Yesterday": "Hier",
+    "Peak power": "Puissance maximale",
+    "15-minute average power": "Puissance moyenne sur 15 minutes",
+    "Import peak power (kW)": "Puissance maximale soutirée (kW)",
+    "Export peak power (kW)": "Puissance maximale injectée (kW)"
 }

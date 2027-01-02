@@ -44,5 +44,9 @@
     "Voltage L1 (V)": "电压L1（V）",
     "Voltage L2 (V)": "电压L2（V）",
     "Voltage L3 (V)": "电压L3（V）",
-    "Yesterday": "昨天"
+    "Yesterday": "昨天",
+    "Peak power": "峰值功率",
+    "15-minute average power": "15分钟平均功率",
+    "Import peak power (kW)": "购电峰值功率（kW）",
+    "Export peak power (kW)": "上网峰值功率（kW）"
 }

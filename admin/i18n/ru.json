@@ -44,5 +44,9 @@
     "Voltage L1 (V)": "Напряжение L1 (В)",
     "Voltage L2 (V)": "Напряжение L2 (В)",
     "Voltage L3 (V)": "Напряжение L3 (В)",
-    "Yesterday": "Вчера"
+    "Yesterday": "Вчера",
+    "Peak power": "Пиковая мощность",
+    "15-minute average power": "Средняя мощность за 15 минут",
+    "Import peak power (kW)": "Пиковая мощность потребления (кВт)",
+    "Export peak power (kW)": "Пиковая мощность отдачи (кВт)"
 }

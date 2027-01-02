@@ -1,5 +1,7 @@
 """Decoder for the observed Kaifa MA309 M-Bus/DLMS push profile."""
 
+from datetime import datetime, timedelta, timezone
+
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 
@@ -153,7 +155,37 @@ def decrypt_pdu(pdu, key):
     return decryptor.update(service[5:]) + decryptor.finalize()
 
 
-def parse_notification(data):
+def meter_datetime(data):
+    """Convert the COSEM date-time octets to UTC, or None if unusable."""
+
+    if len(data) != 12:
+        return None
+
+    deviation = int.from_bytes(data[9:11], "big", signed=True)
+
+    # Deviation is local time to UTC in minutes. The observed Kaifa
+    # winter-time offset is -60. 0x8000 means unspecified.
+    if not -720 <= deviation <= 720 or data[11] not in (0x00, 0x80):
+        return None
+
+    hundredths = 0 if data[8] == 0xFF else data[8]
+
+    if hundredths > 99:
+        return None
+
+    try:
+        local = datetime(
+            int.from_bytes(data[:2], "big"),
+            data[2], data[3], data[5], data[6], data[7],
+            hundredths * 10000,
+            tzinfo=timezone(timedelta(minutes=-deviation))
+        )
+        return local.astimezone(timezone.utc).isoformat()
+    except (ValueError, OverflowError):
+        return None
+
+
+def parse_notification_with_timestamp(data):
     """Read the OBIS/value/scaler triples in a DLMS DataNotification."""
 
     reader = Reader(data)
@@ -177,7 +209,8 @@ def parse_notification(data):
     if not 35 <= count <= 100 or (count - 2) % 3:
         raise ValueError("Unsupported DLMS notification structure.")
 
-    if len(reader.octets()) != 12:
+    meter_time = reader.octets()
+    if len(meter_time) != 12:
         raise ValueError("Invalid meter timestamp.")
 
     values = {}
@@ -242,15 +275,27 @@ def parse_notification(data):
         - values["MomentanleistungN"]
     )
 
-    return values
+    return values, meter_datetime(meter_time)
 
 
-def decode_telegram(telegram, key):
-    """Decode a complete, validated two-frame telegram."""
+def parse_notification(data):
+    """Decode measurements without exposing the meter identifier."""
 
-    return parse_notification(
+    return parse_notification_with_timestamp(data)[0]
+
+
+def decode_telegram_with_timestamp(telegram, key):
+    """Decode measurements and the meter clock from a validated telegram."""
+
+    return parse_notification_with_timestamp(
         decrypt_pdu(
             mbus_payload(telegram),
             key
         )
     )
+
+
+def decode_telegram(telegram, key):
+    """Decode a complete, validated two-frame telegram."""
+
+    return decode_telegram_with_timestamp(telegram, key)[0]

@@ -6,7 +6,7 @@ import serial
 
 from getpass import getpass
 from datetime import datetime, timezone
-from dlms_decoder import decode_telegram
+from dlms_decoder import decode_telegram_with_timestamp
 
 
 def log(text):
@@ -133,7 +133,7 @@ def run(args, key):
 
                                 try:
 
-                                    values = decode_telegram(
+                                    values, meter_timestamp = decode_telegram_with_timestamp(
                                         telegram,
                                         key
                                     )
@@ -143,6 +143,7 @@ def run(args, key):
                                         "timestamp": datetime.now(
                                             timezone.utc
                                         ).isoformat(),
+                                        "meterTimestamp": meter_timestamp,
                                         "values": values
                                     })
 

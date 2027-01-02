@@ -44,5 +44,9 @@
     "Voltage L1 (V)": "Spannung L1 (V)",
     "Voltage L2 (V)": "Spannung L2 (V)",
     "Voltage L3 (V)": "Spannung L3 (V)",
-    "Yesterday": "Gestern"
+    "Yesterday": "Gestern",
+    "Peak power": "Spitzenleistung",
+    "15-minute average power": "15-Minuten-Durchschnittsleistung",
+    "Import peak power (kW)": "Spitzenleistung Bezug (kW)",
+    "Export peak power (kW)": "Spitzenleistung Einspeisung (kW)"
 }

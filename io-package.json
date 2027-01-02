@@ -159,7 +159,9 @@
     "einspeisungMonat": true,
     "einspeisungVormonat": true,
     "einspeisungJahr": true,
-    "einspeisungVorjahr": true
+    "einspeisungVorjahr": true,
+    "bezugSpitzenleistung": false,
+    "einspeisungSpitzenleistung": false
   },
   "objects": [],
   "instanceObjects": [

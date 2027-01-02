@@ -44,5 +44,9 @@
     "Voltage L1 (V)": "Spanning L1 (V)",
     "Voltage L2 (V)": "Spanning L2 (V)",
     "Voltage L3 (V)": "Spanning L3 (V)",
-    "Yesterday": "Gisteren"
+    "Yesterday": "Gisteren",
+    "Peak power": "Piekvermogen",
+    "15-minute average power": "Gemiddeld vermogen per 15 minuten",
+    "Import peak power (kW)": "Piekvermogen afname (kW)",
+    "Export peak power (kW)": "Piekvermogen teruglevering (kW)"
 }
